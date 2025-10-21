@@ -1,0 +1,30 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "night-sky-anomaly"
+version = "0.1.0"
+description = "Layered anomaly detection for night-sky footage (ephemerides + physics + unsupervised ML)."
+authors = [{name="Prescott Logic", email="hello@prescott-logic.example"}]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "opencv-python",
+  "pydantic>=2",
+  "tyro",
+  "rich",
+  "tqdm",
+  "matplotlib",
+  "streamlit",
+  "skyfield",
+  "requests",
+  "pyyaml"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
