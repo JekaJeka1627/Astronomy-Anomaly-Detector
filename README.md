@@ -1,5 +1,5 @@
 
-# Night Sky Anomaly (NSA)
+# Astronomy Anomaly Detector AAD
 
 A pragmatic, layered pipeline for filtering, tracking, and flagging anomalous night‑sky objects.
 Design goal: remove 80–90% of false positives deterministically (physics & ephemerides), then use unsupervised ML + a human-in-the-loop to triage the rest.
