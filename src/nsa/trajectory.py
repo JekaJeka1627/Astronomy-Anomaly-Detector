@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 from dataclasses import dataclass
 import numpy as np
@@ -13,7 +12,31 @@ class Track:
     luma: list[float]
 
 def simple_motion_tracks(frames: list[np.ndarray], min_area: int = 9, min_len: int = 5) -> list[Track]:
-    """Very simple CV: background subtraction + blob linking (starter)."""
+    """Detect and track moving objects in video frames using background subtraction.
+    
+    This is a simple computer vision approach that uses OpenCV's MOG2 background
+    subtractor to identify foreground objects, then links detected blobs into tracks.
+    This serves as a starting point for more sophisticated tracking algorithms.
+    
+    Args:
+        frames: List of video frames as numpy arrays (BGR format)
+        min_area: Minimum bounding box area (in pixels) for a detection to be considered.
+                  Filters out very small noise blobs. Default: 9 pixels.
+        min_len: Minimum number of detections required for a track to be returned.
+                 Filters out transient noise. Default: 5 frames.
+    
+    Returns:
+        List of Track objects, where each Track contains frame indices (t), 
+        center coordinates (x, y), bounding box areas, and mean luminosity values.
+        Only tracks with at least min_len detections are returned.
+    
+    Implementation:
+        - Uses MOG2 background subtraction with 200-frame history
+        - Applies median blur to reduce noise in foreground mask
+        - Extracts contours and computes bounding boxes
+        - Records center position, area, and mean luminosity for each detection
+        - Filters by minimum area and minimum track length
+    """
     if not frames:
         return []
 
